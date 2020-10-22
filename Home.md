@@ -14,6 +14,9 @@ Would make no sense for text nodes.  In XML it would make sense to allow soft an
 The application can generate a TOC referencing nodes in the document without any need for special markup in the source document.
 If an application makes multiple traversals, say for different cross referencing purposes, it could encounter a node where the id is already set. Therefore it should check for an existing id and use that before attempting to set a new id.
 
+This gains greater flexibility than automatically assigning ids to heading elements. For example, an application might
+prefer to tag the first paragraph following a heading and/or skip the heading if not followed immediately by a paragraph; say it is putting XML documents in an archive and it wants to subsequently retrieve text for a summary.
+
 ## Immutable
 `cmark_node_set_id()` should fail when attempting to change the id of a node (automatic if the above is implemented).
 Problematic if combining two documents and the same id exists in each. An application should probably ensure it never generates the same id multiple times across all documents it processes. Ids from user input should be verified for uniqueness.
